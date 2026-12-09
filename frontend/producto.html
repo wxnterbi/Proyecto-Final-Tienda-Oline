@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto - Tienda en línea</title>
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="barra-contenido">
+            <a class="logo" href="catalogo.html">Mi Tienda</a>
+            <nav class="nav">
+                <a href="catalogo.html">Catálogo</a>
+                <a href="carrito.html" id="linkCarrito">Carrito (<span id="contadorCarrito">0</span>)</a>
+                <a href="mis-pedidos.html" id="linkPedidos" class="oculto">Mis pedidos</a>
+                <a href="admin.html" id="linkAdmin" class="oculto">Panel admin</a>
+                <a href="login.html" id="linkLogin">Iniciar sesión</a>
+                <button id="btnSalir" class="btn-salir oculto">Salir</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <a class="volver" href="catalogo.html">&larr; Volver al catálogo</a>
+
+        <p id="mensaje" class="mensaje"></p>
+
+        <div id="detalleProducto" class="detalle oculto">
+            <div class="detalle-imagen">
+                <img id="imagenProducto" src="" alt="Imagen del producto">
+            </div>
+            <div class="detalle-info">
+                <p id="categoriaProducto" class="categoria"></p>
+                <h1 id="nombreProducto"></h1>
+                <p id="precioProducto" class="precio"></p>
+                <p id="descripcionProducto" class="descripcion"></p>
+                <p id="stockProducto" class="stock"></p>
+
+                <div class="acciones">
+                    <label for="cantidad">Cantidad:</label>
+                    <input type="number" id="cantidad" min="1" value="1">
+                    <button id="btnAgregar" class="btn-primario">Agregar al carrito</button>
+                </div>
+                <p id="mensajeAccion" class="mensaje-accion"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto Final - Tienda en línea</p>
+    </footer>
+
+    <script src="js/carrito.js"></script>
+    <script src="js/producto.js"></script>
+</body>
+</html>
