@@ -2,9 +2,11 @@ require('dotenv').config()
 
 const express = require('express')
 const cors = require('cors')
+const path = require('path')
 const conectarDB = require('./config/db')
 
 const authRoutes = require('./routes/authRoutes')
+const productoRoutes = require('./routes/productoRoutes')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -13,8 +15,12 @@ const PORT = process.env.PORT || 3000
 app.use(cors())
 app.use(express.json())
 
+// Servir archivos estáticos (fotos de productos)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+
 // Rutas
 app.use('/auth', authRoutes)
+app.use('/productos', productoRoutes)
 
 // Ruta no encontrada
 app.use((req, res) => {
