@@ -210,6 +210,28 @@ td img {
     background-color: #e65b5b;
 }
 
+/* Administración de pedidos */
+.estado-pedido {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.btn-actualizar-estado {
+    background-color: #5278d9;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-actualizar-estado:hover {
+    background-color: #3e62bd;
+}
+
 /* Pie de página */
 .pie {
     text-align: center;

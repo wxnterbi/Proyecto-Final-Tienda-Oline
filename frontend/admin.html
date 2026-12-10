@@ -34,6 +34,7 @@
             <div class="tarjeta">
                 <h2>Pedidos</h2>
                 <p>Consulta y administra los pedidos</p>
+                <p>Total de pedidos: <strong id="totalPedidos">0</strong></p>
                 <a href="#pedidos" class="btn-primario">Ver pedidos</a>
             </div>
 
@@ -97,7 +98,23 @@
 
         <section id="pedidos" class="seccion">
             <h2>Administración de pedidos</h2>
-            <p>Aquí se mostrarán los pedidos y sus estados.</p>
+            <p>Consulte los pedidos realizados por los clientes y administra sus estados.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cuerpoTablaPedidos">
+                </tbody>
+            </table>
+        
         </section>
 
         <section id="usuarios" class="seccion">

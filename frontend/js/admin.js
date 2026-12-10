@@ -5,6 +5,7 @@ const usuarioGuardado = localStorage.getItem('usuario')
 // URL de la API de productos
 const API_PRODUCTOS = 'http://localhost:3000/productos'
 const API_USUARIOS = 'http://localhost:3000/auth/admin/usuarios'
+const API_PEDIDOS = 'http://localhost:3000/pedidos'
 
 // Verificar si el token y el usuario están presentes
 if (!token || !usuarioGuardado) {
@@ -36,6 +37,7 @@ const formularioProducto = document.getElementById('formularioProducto')
 const mensajeProducto = document.getElementById('mensajeProducto')
 const cuerpoTablaProductos = document.getElementById('cuerpoTablaProductos')
 const cuerpoTablaUsuarios = document.getElementById('cuerpoTablaUsuarios')
+const cuerpoTablaPedidos = document.getElementById('cuerpoTablaPedidos')
 
 // Cargar productos
 async function cargarProductos() {
@@ -293,8 +295,130 @@ async function cargarUsuarios() {
     }
 }
 
+// Cargar pedidos
+async function cargarPedidos() {
+    try {
+        const respuesta = await fetch(API_PEDIDOS, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        const pedidos = await respuesta.json()
+
+        if (!respuesta.ok) {
+            throw new Error(pedidos.mensaje || 'Error al cargar los pedidos')
+        }
+
+        mostrarPedidos(pedidos)
+
+    } catch (error) {
+        console.log(error.message)
+        cuerpoTablaPedidos.innerHTML = `
+            <tr>
+                <td colspan="6">Error al cargar los pedidos.</td>
+            </tr>
+        `
+    }
+}
+
+// Mostrar pedidos en la tabla
+function mostrarPedidos(pedidos) {
+    cuerpoTablaPedidos.innerHTML = ''
+
+    document.getElementById('totalPedidos').textContent = pedidos.length
+
+    if (pedidos.length === 0) {
+        cuerpoTablaPedidos.innerHTML = `
+            <tr>
+                <td colspan="6">No hay pedidos registrados.</td>
+            </tr>
+        `
+        return
+    }
+
+    pedidos.forEach(pedido => {
+        const fila = document.createElement('tr')
+
+        const nombreCliente = pedido.usuario
+            ? pedido.usuario.nombre
+            : 'Usuario no disponible'
+
+        const productos = pedido.items.map(item => {
+            return `${escaparHTML(item.nombre)} (x${item.cantidad})`
+        }).join('<br>')
+
+        const fecha = pedido.fecha
+            ? new Date(pedido.fecha).toLocaleDateString('es-DO')
+            : 'No disponible'
+
+        fila.innerHTML = `
+            <td>${escaparHTML(nombreCliente)}</td>
+            <td>${productos}</td>
+            <td>${formatearPrecio(pedido.total)}</td>
+            <td>${fecha}</td>
+            <td>${escaparHTML(pedido.estado)}</td>
+            <td>
+                <select class="estado-pedido" data-id="${pedido._id}">
+                    <option value="pendiente" ${pedido.estado === 'pendiente' ? 'selected' : ''}>Pendiente</option>
+                    <option value="enviado" ${pedido.estado === 'enviado' ? 'selected' : ''}>Enviado</option>
+                    <option value="entregado" ${pedido.estado === 'entregado' ? 'selected' : ''}>Entregado</option>
+                </select>
+
+                <button type="button" class="btn-actualizar-estado" data-id="${pedido._id}">
+                    Actualizar
+                </button>
+            </td>
+        `
+
+        cuerpoTablaPedidos.appendChild(fila)
+    })
+
+    // Conectar botones para actualizar estados
+    cuerpoTablaPedidos.querySelectorAll('.btn-actualizar-estado').forEach(boton => {
+        boton.addEventListener('click', () => {
+            const id = boton.dataset.id
+            const select = cuerpoTablaPedidos.querySelector(
+                `.estado-pedido[data-id="${id}"]`
+            )
+
+            actualizarEstadoPedido(id, select.value)
+        })
+    })
+}
+
+// Actualizar estado de un pedido
+async function actualizarEstadoPedido(id, estado) {
+    try {
+        const respuesta = await fetch(`${API_PEDIDOS}/${id}/estado`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ estado })
+        })
+
+        const resultado = await respuesta.json()
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'Error al actualizar el pedido')
+        }
+
+        alert('Estado del pedido actualizado correctamente.')
+
+        cargarPedidos()
+
+    } catch (error) {
+        alert(error.message)
+    }
+}
+
 // Cargar productos al entrar
 cargarProductos()
 
 // Cargar usuarios al entrar
 cargarUsuarios()
+
+// Cargar pedidos al entrar
+cargarPedidos()
