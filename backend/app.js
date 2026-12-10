@@ -7,6 +7,7 @@ const conectarDB = require('./config/db')
 
 const authRoutes = require('./routes/authRoutes')
 const productoRoutes = require('./routes/productoRoutes')
+const pedidoRoutes = require('./routes/pedidoRoutes')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -21,6 +22,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 // Rutas
 app.use('/auth', authRoutes)
 app.use('/productos', productoRoutes)
+app.use('/pedidos', pedidoRoutes)
 
 // Ruta no encontrada
 app.use((req, res) => {

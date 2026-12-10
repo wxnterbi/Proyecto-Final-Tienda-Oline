@@ -53,7 +53,7 @@ const iniciarSesion = async (req, res) => {
       return res.status(400).json({ mensaje: 'El correo y la contraseña son obligatorios' })
     }
 
-    // Buscar usuario 
+    // Buscar usuario
     const usuario = await Usuario.findOne({
       email: email.toLowerCase().trim()
     }).select('+password')
@@ -95,7 +95,7 @@ const iniciarSesion = async (req, res) => {
   }
 }
 
- // Consultar el perfil del usuario
+// Consultar el perfil del usuario
 const obtenerPerfil = async (req, res) => {
   res.status(200).json({
     usuario: {
