@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="barra">
+        <div class="barra-contenido">
+            <a href="admin.html" class="logo">Tienda Oline</a>
+
+            <nav class="nav">
+                <a href="admin.html" class="activo">Panel principal</a>
+                <a href="catalogo.html">Ver catálogo</a>
+                <button id="btnSalir" class="btn-salir">Cerrar sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Panel de administración</h1>
+        <p class="subtitulo">Bienvenido al Panel de administración</p>
+
+        <section class="tarjetas">
+            <div class="tarjeta">
+                <h2>Productos</h2>
+                <p>Administra los productos</p>
+                <p>Total de productos: <strong id="totalProductos">0</strong></p>
+                <a href="#productos" class="btn-primario">Ver productos</a>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Pedidos</h2>
+                <p>Consulta y administra los pedidos</p>
+                <a href="#pedidos" class="btn-primario">Ver pedidos</a>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Usuarios</h2>
+                <p>Administración de usuarios.</p>
+                <p>Total de usuarios: <strong id="totalUsuarios">0</strong></p>
+                <a href="#usuarios" class="btn-primario">Ver usuarios</a>
+            </div>
+        </section>
+
+        <section id="productos" class="seccion">
+            <h2>Administración de productos</h2>
+            <p>Agregar y administrar los productos de la tienda.</p>
+
+            <!-- Formulario para agregar productos -->
+            <form id="formularioProducto">
+
+                <label for="nombreProducto">Nombre del producto:</label>
+                <input type="text" id="nombreProducto" name="nombre" required>
+
+                <label for="categoriaProducto">Categoría:</label>
+                <input type="text" id="categoriaProducto" name="categoria" required>
+
+                <label for="precioProducto">Precio:</label>
+                <input type="number" id="precioProducto" name="precio" min="0.01" step="0.01" required>
+
+                <label for="descripcionProducto">Descripción:</label>
+                <textarea id="descripcionProducto" name="descripcion" required></textarea>
+
+                <label for="stockProducto">Stock:</label>
+                <input type="number" id="stockProducto" name="stock" min="0" required>
+
+                <label for="imagenProducto">Imagen del producto:</label>
+                <input type="file" id="imagenProducto" name="imagen" accept="image/jpeg,image/png,image/gif,image/webp">
+
+                <button type="submit" class="btn-primario">Agregar producto</button>
+            </form>
+
+            <p id="mensajeProducto"></p>
+
+            <!-- Lista de productos -->
+            <h2>Lista de productos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cuerpoTablaProductos">
+                </tbody>
+            </table>
+        </section>
+
+        <section id="pedidos" class="seccion">
+            <h2>Administración de pedidos</h2>
+            <p>Aquí se mostrarán los pedidos y sus estados.</p>
+        </section>
+
+        <section id="usuarios" class="seccion">
+            <h2>Administración de usuarios</h2>
+            <p>Consulta los usuarios registrados en la tienda.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cuerpoTablaUsuarios">
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto Final - Tienda en línea</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
