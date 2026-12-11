@@ -1,5 +1,5 @@
 // Utilidades del carrito y lógica de la pantalla de carrito
-// El carrito se guarda en localStorage para que se conserve al recargar.
+// Carrito guardado en localStorage
 
 const CLAVE_CARRITO = 'carrito'
 const API_PEDIDOS = 'http://localhost:3000/pedidos'
