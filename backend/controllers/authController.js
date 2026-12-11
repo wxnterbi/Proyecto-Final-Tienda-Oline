@@ -53,7 +53,7 @@ const iniciarSesion = async (req, res) => {
       return res.status(400).json({ mensaje: 'El correo y la contraseña son obligatorios' })
     }
 
-    // Buscar usuario 
+    // Buscar usuario
     const usuario = await Usuario.findOne({
       email: email.toLowerCase().trim()
     }).select('+password')
@@ -95,7 +95,7 @@ const iniciarSesion = async (req, res) => {
   }
 }
 
- // Consultar el perfil del usuario
+// Consultar el perfil del usuario
 const obtenerPerfil = async (req, res) => {
   res.status(200).json({
     usuario: {
@@ -107,4 +107,19 @@ const obtenerPerfil = async (req, res) => {
   })
 }
 
-module.exports = { registrarUsuario, iniciarSesion, obtenerPerfil }
+// Obtener todos los usuarios
+const obtenerUsuarios = async (req, res) => {
+  try {
+    const usuarios = await Usuario.find().select('-password')
+
+    res.status(200).json(usuarios)
+
+  } catch (error) {
+    res.status(500).json({
+      mensaje: 'Error al obtener los usuarios',
+      error: error.message
+    })
+  }
+}
+
+module.exports = { registrarUsuario, iniciarSesion, obtenerPerfil, obtenerUsuarios }

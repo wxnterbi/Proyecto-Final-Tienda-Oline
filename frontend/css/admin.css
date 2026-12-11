@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #292d3e;
+}
+
+/* Barra superior */
+.barra {
+    background-color: white;
+    padding: 18px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.barra-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #292d3e;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+}
+
+.nav a:hover,
+.nav a.activo {
+    color: #5278d9;
+}
+
+.btn-salir {
+    background-color: #e65b5b;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.btn-salir:hover {
+    background-color: #cf4545;
+}
+
+/* Contenido principal */
+.contenedor {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.contenedor h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Tarjetas */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.btn-primario {
+    display: inline-block;
+    background-color: #5278d9;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primario:hover {
+    background-color: #3e62bd;
+}
+
+/* Secciones */
+.seccion {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.seccion h2 {
+    margin-bottom: 12px;
+}
+
+.seccion p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Formulario */
+#formularioProducto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#formularioProducto input,
+#formularioProducto textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+#formularioProducto textarea {
+    height: 80px;
+}
+
+#formularioProducto button {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+/* Mensaje */
+#mensajeProducto {
+    margin-top: 15px;
+    color: #5278d9;
+}
+
+/* Tabla de productos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #5278d9;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+td img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Botones de editar y eliminar */
+.btn-editar,
+.btn-eliminar {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-editar {
+    background-color: #5278d9;
+}
+
+.btn-eliminar {
+    background-color: #e65b5b;
+}
+
+/* Administración de pedidos */
+.estado-pedido {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.btn-actualizar-estado {
+    background-color: #5278d9;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-actualizar-estado:hover {
+    background-color: #3e62bd;
+}
+
+/* Pie de página */
+.pie {
+    text-align: center;
+    padding: 22px;
+    color: #888;
+    margin-top: 40px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+    .barra-contenido {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
