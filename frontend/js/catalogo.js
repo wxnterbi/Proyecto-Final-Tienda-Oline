@@ -55,7 +55,7 @@ function cargarCategorias(productos) {
     })
 }
 
-// Guardamos los productos cargados para usarlos al agregar al carrito
+// Productos cargados
 let productosCargados = []
 
 // Mostrar las tarjetas de productos

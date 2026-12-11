@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos - Tienda en línea</title>
+    <link rel="stylesheet" href="css/mis-pedidos.css">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="barra-contenido">
+            <a class="logo" href="catalogo.html">Mi Tienda</a>
+            <nav class="nav">
+                <a href="catalogo.html">Catálogo</a>
+                <a href="carrito.html" id="linkCarrito">Carrito (<span id="contadorCarrito">0</span>)</a>
+                <a href="mis-pedidos.html" id="linkPedidos" class="activo oculto">Mis pedidos</a>
+                <a href="admin.html" id="linkAdmin" class="oculto">Panel admin</a>
+                <a href="login.html" id="linkLogin">Iniciar sesión</a>
+                <button id="btnSalir" class="btn-salir oculto">Salir</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Mis pedidos</h1>
+        <p class="subtitulo">Consulta el historial de tus compras y su estado actual.</p>
+
+        <p id="mensajePedidos" class="mensaje"></p>
+
+        <div id="sinPedidos" class="sin-pedidos oculto">
+            <p>Todavía no has realizado ningún pedido.</p>
+            <a href="catalogo.html" class="btn-secundario">Explorar catálogo</a>
+        </div>
+
+        <div id="listaPedidos" class="pedidos-lista"></div>
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto Final - Tienda en línea</p>
+    </footer>
+
+    <script src="js/carrito.js"></script>
+    <script src="js/mis-pedidos.js"></script>
+</body>
+</html>
