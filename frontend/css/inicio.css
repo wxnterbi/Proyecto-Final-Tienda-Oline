@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #29384f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra {
+    background: #ffffff;
+    border-bottom: 1px solid #dce3ed;
+    padding: 14px 20px;
+}
+
+.barra-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #29384f;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: #526078;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #4f79b8;
+    font-weight: bold;
+}
+
+.contenedor {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 60px 20px;
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.etiqueta {
+    color: #789bc9;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.texto {
+    color: #697586;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-primario,
+.btn-secundario {
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-primario {
+    background: #789bc9;
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background: #6286b7;
+}
+
+.btn-secundario {
+    background: #ffffff;
+    color: #526078;
+    border: 1px solid #dce3ed;
+}
+
+.btn-secundario:hover {
+    background: #eef3f9;
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.beneficio {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 30px rgba(40, 60, 90, 0.08);
+}
+
+.beneficio h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.beneficio p {
+    color: #697586;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pie {
+    text-align: center;
+    padding: 24px 20px;
+    color: #697586;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+}

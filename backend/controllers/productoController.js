@@ -13,6 +13,11 @@ const obtenerRutaImagen = (req) => {
   return null
 }
 
+// Escapar caracteres especiales en la búsqueda
+const escaparRegex = (texto) => {
+  return String(texto).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 // Listar productos (público) con búsqueda y filtro por categoría
 const obtenerProductos = async (req, res) => {
   try {
@@ -20,11 +25,11 @@ const obtenerProductos = async (req, res) => {
     const filtro = {}
 
     if (buscar) {
-      filtro.nombre = { $regex: buscar, $options: 'i' }
+      filtro.nombre = { $regex: escaparRegex(buscar), $options: 'i' }
     }
 
     if (categoria) {
-      filtro.categoria = { $regex: `^${categoria}$`, $options: 'i' }
+      filtro.categoria = { $regex: `^${escaparRegex(categoria)}$`, $options: 'i' }
     }
 
     const productos = await Producto.find(filtro).sort({ createdAt: -1 })
